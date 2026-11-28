@@ -3,17 +3,55 @@ import { expect, it, vi } from 'vitest'
 import History from './History'
 import type { Entry } from './model'
 
-it('pages through every moment and resets paging when filtering', () => {
+it('shows one month of cells and selects only that day’s moments', () => {
   const entries: Entry[] = Array.from({ length: 8 }, (_, index) => ({ id: String(index), timestamp: `2026-11-0${index + 1}T12:00:00.000Z`, mood: index % 2 ? 'good' : 'low', note: `Moment ${index}`, reasons: [] }))
   render(<History entries={entries} onDelete={() => true} onCheckIn={() => {}} />)
-  expect(screen.getAllByRole('article')).toHaveLength(6)
+  expect(screen.getAllByRole('article')).toHaveLength(1)
   expect(screen.getByText('Moment 7')).toBeVisible()
-  fireEvent.click(screen.getByRole('button', { name: 'Older moments' }))
+  fireEvent.click(screen.getByRole('button', { name: /November 1, 2026: 1 moment/ }))
   expect(screen.getByText('Moment 0')).toBeVisible()
-  expect(screen.getByRole('button', { name: 'Older moments' })).toBeDisabled()
+  expect(screen.queryByText('Moment 7')).not.toBeInTheDocument()
   fireEvent.change(screen.getByLabelText('Filter history by mood'), { target: { value: 'good' } })
-  expect(screen.getAllByRole('article')).toHaveLength(4)
-  expect(screen.getByText('Moment 3')).toBeVisible()
+  expect(screen.queryByRole('article')).not.toBeInTheDocument()
+  expect(screen.getByText('4 moments this month')).toBeVisible()
+  expect(screen.getByRole('button', { name: /November 1, 2026: 0 moments/ })).toHaveAttribute('aria-pressed', 'true')
+  fireEvent.click(screen.getByRole('button', { name: /November 8, 2026: 1 moment/ }))
+  expect(screen.getByText('Moment 7')).toBeVisible()
+})
+
+it('handles leap days, year boundaries, empty months and direct month jumps', () => {
+  render(<History entries={[{ id: 'leap', timestamp: '2024-02-29T12:00:00.000Z', mood: 'great', note: 'Leap moment', reasons: [] }]} onDelete={() => true} onCheckIn={() => {}} />)
+  expect(screen.getByRole('button', { name: /February 29, 2024: 1 moment/ })).toBeVisible()
+  fireEvent.click(screen.getByRole('button', { name: 'Next month' }))
+  expect(screen.getByRole('heading', { name: 'March 2024' })).toBeVisible()
+  expect(screen.getByText('0 moments this month')).toBeVisible()
+  fireEvent.change(screen.getByLabelText('Jump to month'), { target: { value: '2026-01' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Previous month' }))
+  expect(screen.getByRole('heading', { name: 'December 2025' })).toBeVisible()
+  fireEvent.change(screen.getByLabelText('Jump to month'), { target: { value: '2024-02' } })
+  expect(screen.getByText('Leap moment')).toBeVisible()
+})
+
+it('shows all moments from a busy day and opens patterns only when requested', () => {
+  const entries: Entry[] = Array.from({ length: 10 }, (_, index) => ({ id: String(index), timestamp: `2026-11-11T12:${String(index).padStart(2, '0')}:00.000Z`, mood: 'good', note: `Moment ${index}`, reasons: [] }))
+  render(<History entries={entries} onDelete={() => true} onCheckIn={() => {}} />)
+  expect(screen.getAllByRole('article')).toHaveLength(10)
+  expect(screen.queryByRole('region', { name: 'Mood insights' })).not.toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Your patterns' }))
+  expect(screen.getByRole('dialog', { name: 'Your patterns' })).toBeVisible()
+})
+
+it('supports keyboard movement across month boundaries and a phone day sheet callback', () => {
+  const onOpenDay = vi.fn()
+  vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: true })))
+  render(<History entries={[{ id: 'last', timestamp: '2026-12-31T12:00:00.000Z', mood: 'good', note: '', reasons: [] }]} onDelete={() => true} onCheckIn={() => {}} onOpenDay={onOpenDay} />)
+  fireEvent.keyDown(screen.getByRole('button', { name: /December 31, 2026: 1 moment/ }), { key: 'ArrowRight' })
+  expect(screen.getByRole('heading', { name: 'January 2027' })).toBeVisible()
+  const date = screen.getByRole('button', { name: /January 1, 2027: 0 moments/ })
+  expect(date).toHaveAttribute('tabindex', '0')
+  fireEvent.click(date)
+  expect(onOpenDay).toHaveBeenCalledWith('2027-01-01', 'all')
+  vi.unstubAllGlobals()
 })
 
 it('opens the full text of a long note in a panel', () => {

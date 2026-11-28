@@ -44,7 +44,8 @@ export default function JournalApp({ cloud, onCloudLogin }: { cloud?: CloudView;
   })
   const [name, setName] = useState(loaded.journal?.name ?? '')
   const [view, setView] = useState<View>('today')
-  const [panel, setPanel] = useState<'moments' | 'account' | null>(null)
+  const [panel, setPanel] = useState<'moments' | 'account' | 'history-day' | null>(null)
+  const [historyDay, setHistoryDay] = useState({ day: '', mood: 'all' })
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [deleted, setDeleted] = useState<Entry | null>(null)
@@ -54,6 +55,7 @@ export default function JournalApp({ cloud, onCloudLogin }: { cloud?: CloudView;
   const todayEntries = journal.entries.filter(entry => localDay(new Date(entry.timestamp)) === localDay(now))
   const personal = usePersonal(cloud?.ownerId ?? 'demo', now, active, cloud?.personalClient)
   const streak = currentStreak(personal.items, now)
+  const historyEntries = panel === 'history-day' ? journal.entries.filter(entry => localDay(new Date(entry.timestamp)) === historyDay.day && (historyDay.mood === 'all' || entry.mood === historyDay.mood)) : []
   const latestToday = [...todayEntries].sort((a, b) => b.timestamp.localeCompare(a.timestamp))[0]
 
 
@@ -191,13 +193,14 @@ export default function JournalApp({ cloud, onCloudLogin }: { cloud?: CloudView;
             <button type="button" className="lift-invitation" onClick={() => navigate('lifts')}><Sprout size={20} /><span>A small idea for your day<span>Discover your daily little lifts</span></span><ArrowRight size={18} /></button>
           </div>
           {view === 'lifts' && <LittleLifts key={localDay(now)} entries={journal.entries} now={now} />}
-          {view === 'history' && <History entries={journal.entries} onDelete={removeEntry} onCheckIn={() => navigate('today')} />}
+          {view === 'history' && <History entries={journal.entries} onDelete={removeEntry} onCheckIn={() => navigate('today')} daySheetOpen={panel === 'history-day'} onOpenDay={(day, mood) => { setHistoryDay({ day, mood }); setPanel('history-day') }} />}
         </div>
       </main>
     </div>
-    {panel && <Panel title={panel === 'moments' ? 'Today’s moments' : 'Your journal'} onClose={() => setPanel(null)}>
+    {panel && <Panel title={panel === 'moments' ? 'Today’s moments' : panel === 'history-day' ? new Date(`${historyDay.day}T12:00:00`).toLocaleDateString([], { month: 'long', day: 'numeric', year: 'numeric' }) : 'Your journal'} onClose={() => setPanel(null)}>
       {errorBanner}
       {panel === 'moments' && (todayEntries.length ? <EntryList entries={todayEntries} onDelete={removeEntry} /> : <div className="today-empty"><Heart size={24} /><p>A fresh page for today.</p><span>Your first check-in will live here.</span></div>)}
+      {panel === 'history-day' && <>{historyEntries.length ? <EntryList entries={historyEntries} onDelete={removeEntry} /> : <p>{historyDay.mood === 'all' ? 'No moments saved on this day.' : 'No moments with this mood on this day.'}</p>}<button type="button" className="text-button" onClick={() => { setPanel(null); navigate('today') }}>Make a check-in <ArrowRight size={16} /></button></>}
       {panel === 'account' && <><p className="account-summary">{cloud ? cloud.identity : `Demo · ${journal.name}`}</p>{personal.error && <p role="alert">{personal.error}</p>}{personal.localOnly && <p>Personal reasons and visits are saved on this device. Shared settings will resume when available.</p>}{cloud?.accountControls}{onCloudLogin && <button className="text-button" type="button" onClick={onCloudLogin}>Sign in to your journal</button>}<button className="text-button account-leave" disabled={cloud?.busy} onClick={leave}><LogOut size={18} />{cloud ? 'Sign out' : 'Leave demo'}</button></>}
       {confirmation}
     </Panel>}

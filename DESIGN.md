@@ -250,7 +250,13 @@ Reusable reason chips wrap inside a bounded scrolling collection: up to 210px/28
 
 ### Navigation and history
 
-Desktop navigation uses the plum rail with a lighter current item. Phone uses an ivory bar with a pale current item. Today, Little lifts and History remain available through buttons; arrow keys move navigation focus. Horizontal touch gestures outside controls change sections; swiping an activity changes only that activity. History uses six entries per page, mood filtering and full-note panels. Desktop also offers JSON export. Saved entries remain divided rows, not elevated cards.
+Desktop navigation uses the plum rail with a lighter current item. Phone uses an ivory bar with a pale current item. Today, Little lifts and History remain available through buttons; arrow keys move navigation focus. Horizontal touch gestures outside controls change sections; swiping an activity changes only that activity. History uses a compact Monday-first monthly calendar with mood filtering and full-note panels. Selecting a date shows all of its moments in a compact desktop column or a phone sheet. The month opens at the latest saved date; arrow keys move through dates across month boundaries. Previous/Next month, Today and a month picker provide direct navigation. Desktop also offers JSON export. Saved entries remain divided rows, not elevated cards.
+
+### Calendar history
+
+A month is a table of seven weekday columns and four to six week rows, with fine warm rules. Each date is a native button: the date, count and individual mood dots summarize actual entries without averaging them. Selected dates use plum with ivory text; today is underlined. The accessible name includes the full date, count and recorded mood names, and arrow keys maintain a single tab stop while moving across months. A labeled mood legend explains the colors.
+
+Desktop cells have a 68px minimum height, with a 1.6:1 calendar/detail column ratio and a 28px gap. Narrow desktop windows stack the day details. Phone cells use 58px minimum height, reducing to 47px on short screens; the month heading stays on one line at 24px. The day sheet reuses the native panel and places errors, confirmation and Undo inside it. Patterns open separately to keep the calendar compact. The full journal export remains a desktop action. No saved timestamp or journal data is changed by this view.
 
 ### Daily extras and wellbeing
 

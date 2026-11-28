@@ -10,9 +10,9 @@ A mood journal for small daily check-ins, private cloud history, and gentle well
 - Five labeled moods: Low, Down, Okay, Good, and Great.
 - Six optional reason categories, more quick prompts for your own words, and a custom note of up to 500 characters. Quick prompts save as part of the note, so existing cloud journals need no migration.
 - Check in whenever you like. Each saved moment records its time automatically.
-- Saved history with mood filtering, confirmed deletion, and undo.
+- A compact monthly mood calendar with mood filtering, date selection, confirmed deletion and undo.
 - A window-sized phone and PC interface with reasons, saved moments, account options in pop-up panels.
-- A wider desktop workspace with a persistent navigation rail and side-by-side check-in and today’s saved moments. History shows six moments per page, mood patterns, and full notes in a detail panel. Desktop adds a private JSON history download.
+- A wider desktop workspace with a persistent navigation rail and side-by-side check-in and today’s saved moments. History uses a monthly mood calendar, day details, an optional patterns panel, and full notes. Desktop adds a private JSON history download.
 - An installable web app with its own window and app icon. The install button hides after confirmed installation, across reloads in the same browser profile, and inside standalone app windows.
 - New-release prompts on open phone, PC and installed-app sessions, with **Update now** and **Later**.
 - Touch swipes between Today, Little lifts and History outside forms and controls; swipe across the Little lifts activity card to page through ideas and across the extra reason prompts to browse them. Drag a panel header down, press Escape, or use its close button. Arrow keys move focus through navigation.
@@ -182,3 +182,10 @@ Verification: automated checks cover reason persistence/deletion, duplicate labe
 Newsreader serif headings pair with DM Sans controls and the familiar Bricolage wordmark. The welcome and startup screens use a small authored plum journal cover, ivory paper and restrained gold details. Auth/session loading and the first history load share a dedicated opening screen, without artificial delays or sign-out controls. Recovery actions appear only on a genuine loading error. Reduced motion disables the cover arrival and loading-dot animation. Only the Latin weight-variable serif font files are bundled; other scripts use the existing fallback fonts.
 
 The user confirmed phone/PC personal-settings syncing after applying the November migration. This visual release does not require another SQL change. Automated tests distinguish startup from recovery, and phone/desktop renders were checked locally; physical-device appearance remains to be checked.
+
+
+### Calendar history
+
+History opens to the latest saved moment's month and date (or today for an empty journal). Monday-to-Sunday cells show the date, moment count and a dot for each mood recorded that day. Mixed days retain every mood marker; there is no inferred average. Select a date to read that day's moments in the desktop column or a phone sheet. Notes, delete confirmation, error feedback and Undo remain available. Deleting the last entry keeps the selected date; Undo restores it there.
+
+Use Previous/Next month, Today, the month picker, or arrow keys within the calendar. Filtering changes the visible markers and day details without deleting or moving entries. Your patterns opens separately, and desktop Download history still exports the entire journal. The calendar uses each entry's local date and requires no migration. One day can contain any number of entries; its detail view scrolls when needed. Phone and desktop layouts were checked at 375×667, 393×852 and 1440×900; physical-phone behavior remains unverified.

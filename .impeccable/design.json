@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-28T07:20:21.899020+00:00",
+  "generatedAt": "2026-11-28T07:42:46.459760+00:00",
   "title": "Design System: Happi-Day",
   "extensions": {
     "colorMeta": {
@@ -726,14 +726,6 @@
       "css": ".ds-primary{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:54px;padding:17px 22px;border:1px solid transparent;border-radius:12px;background:var(--ink,#35243e);color:#fff8ef;font:500 14px \"DM Sans Variable\",sans-serif;cursor:pointer;transition:background-color 150ms ease}.ds-primary:hover{background:#52365d}.ds-primary:focus-visible{outline:3px solid var(--coral,#b94131);outline-offset:4px}.ds-primary:disabled{background:#ead7c8;color:#816b68;cursor:not-allowed}"
     },
     {
-      "name": "Icon button",
-      "kind": "button",
-      "refersTo": "button-icon",
-      "description": "A quiet icon action with a usable focus target.",
-      "html": "<button class=\"ds-icon\" aria-label=\"Delete check-in\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" aria-hidden=\"true\"><path d=\"M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7\"/></svg></button>",
-      "css": ".ds-icon{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:10px;border:0;border-radius:10px;background:transparent;color:var(--ink,#35243e);cursor:pointer}.ds-icon:hover{background:#efdcd0}.ds-icon:focus-visible{outline:3px solid var(--coral,#b94131);outline-offset:4px}"
-    },
-    {
       "name": "Text action",
       "kind": "button",
       "refersTo": "button-text",
@@ -794,6 +786,13 @@
       "description": "Decorative cloth cover and a calm, honest status for normal journal startup.",
       "html": "<section class=\"ds-opening\"><div class=\"ds-journal-cover\" aria-hidden=\"true\"><div class=\"ds-journal-cover-frame\"><svg viewBox=\"0 0 64 64\"><path d=\"M32 7v9m0 32v9M7 32h9m32 0h9M14 14l7 7m22 22 7 7m0-36-7 7M21 43l-7 7\" /><circle cx=\"32\" cy=\"32\" r=\"13\" /><path d=\"M27 30v2m10-2v2m-10 5q5 4 10 0\" /></svg><span>Little<br /><i>moments.</i></span><small>A place for every feeling</small></div><span class=\"ds-journal-ribbon\" /></div><h1>A little space.<br><em>Just for you.</em></h1><p role=\"status\">Opening your journal…</p></section>",
       "css": ".ds-journal-cover { position: relative; width: 184px; height: 234px; padding: 12px 12px 12px 19px; background: #4d3658; border-radius: 3px 12px 12px 3px; box-shadow: 9px 15px 27px #170e2026; transform: rotate(-8deg); flex-shrink: 0; --cover-foil: #dfcaa2; }\n.ds-journal-cover::before { content: ''; position: absolute; inset: 0 auto 0 8px; width: 1px; background: #76607e; }\n.ds-journal-cover-frame { height: 100%; padding: 22px 10px 14px; border: 1px solid #99836a; color: var(--cover-foil); text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }\n.ds-journal-cover-frame svg { width: 35px; height: 35px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }\n.ds-journal-cover-frame > span { font-family: var(--heading,\"Newsreader Variable\",Georgia,serif); font-size: 31px; line-height: .95; }\n.ds-journal-cover-frame small { font-size: 7px; letter-spacing: .06em; }\n.ds-journal-ribbon { position: absolute; right: 23px; bottom: -13px; width: 13px; height: 40px; background: #bba271; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%); }.ds-opening{display:flex;flex-direction:column;align-items:center;gap:20px;padding:24px;background:var(--ground,#faf7f0);color:var(--ink,#35243e);text-align:center}.ds-opening h1{margin:0;font:400 38px/1.08 \"Newsreader Variable\",Georgia,serif;letter-spacing:-.025em}.ds-opening em{color:#8a6b48}.ds-opening p{margin:0;font:13px \"DM Sans Variable\",sans-serif;color:var(--muted,#746776)}.ds-journal-cover,.ds-journal-cover-frame{box-sizing:border-box}.ds-opening{gap:40px}"
+    },
+    {
+      "name": "Calendar day",
+      "kind": "custom",
+      "description": "A selected calendar cell with real mood markers and a count, never an inferred average.",
+      "html": "<button type=\"button\" class=\"ds-calendar-day\" aria-pressed=\"true\" aria-label=\"November 28, 2026: 2 moments. Okay, Good\"><span>28</span><span class=\"ds-day-moods\" aria-hidden=\"true\"><i style=\"background:#efcf75\"></i><i style=\"background:#c2d7ad\"></i></span><small>2 moments</small></button>",
+      "css": ".ds-calendar-day{display:flex;flex-direction:column;align-items:start;gap:6px;min-height:68px;width:96px;padding:9px;border:1px solid var(--line,#dfd6c8);background:#f1ede4;color:var(--ink,#35243e);font:13px \"DM Sans Variable\",sans-serif;cursor:pointer}.ds-calendar-day[aria-pressed=\"true\"]{background:var(--ink,#35243e);color:var(--ground,#faf7f0)}.ds-calendar-day:hover{background:#4d3a55;color:#faf7f0}.ds-calendar-day:focus-visible{outline:3px solid var(--coral,#b94131);outline-offset:-3px}.ds-day-moods{display:flex;gap:3px;min-height:8px}.ds-day-moods i{display:block;width:7px;height:7px;border-radius:50%}.ds-calendar-day small{font-size:9px;opacity:.8}"
     }
   ],
   "narrative": {

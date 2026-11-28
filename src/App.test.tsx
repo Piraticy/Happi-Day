@@ -201,6 +201,24 @@ describe('Happi-Day local demo', () => {
     expect(screen.getByText('Keep these words')).toBeVisible()
   })
 
+  it('opens calendar days in a phone sheet and keeps deletion Undo inside it', () => {
+    vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() })))
+    try {
+      enterDemo()
+      fireEvent.click(screen.getByRole('radio', { name: 'Good' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Save this moment' }))
+      fireEvent.click(screen.getByRole('button', { name: 'History' }))
+      fireEvent.click(screen.getByRole('button', { name: /: 1 moment\. Good/ }))
+      const sheet = screen.getByRole('dialog')
+      fireEvent.click(within(sheet).getByRole('button', { name: 'Delete check-in' }))
+      fireEvent.click(within(sheet).getByRole('button', { name: 'Delete' }))
+      expect(within(sheet).getByText('No moments saved on this day.')).toBeVisible()
+      expect(within(sheet).getByRole('button', { name: 'Undo delete' })).toBeVisible()
+      fireEvent.click(within(sheet).getByRole('button', { name: 'Undo delete' }))
+      expect(within(sheet).getByRole('article', { name: 'Good check-in' })).toBeVisible()
+    } finally { vi.unstubAllGlobals() }
+  })
+
   it('shows saved history after reload and confirms deletion with an undo', () => {
     const journal = freshJournal()
     journal.name = 'Alex'
