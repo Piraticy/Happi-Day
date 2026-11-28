@@ -175,3 +175,10 @@ Personal settings are saved locally per journal owner and, after the SQL update,
 The saved-moment message clears after two seconds; deletion confirmations retain Undo until dismissed or replaced. Word and memory games load only when opened, use no new package, and run locally. Game progress resets when the game closes. Sixteen original stories rotate daily, including four longer comedy scenes. Wellbeing practices link to NHS Five Steps to Mental Wellbeing and WHO Doing What Matters; they support everyday wellbeing without promising permanent happiness.
 
 Verification: automated checks cover reason persistence/deletion, duplicate labels, midnight/year/gap streak boundaries, migration fallback, remote setting merges and memory matching. Rendered welcome, dashboard, reason panel, Little lifts and game views were checked at phone sizes and 1440×900 in headless Chrome. Physical-phone behavior and the new SQL against the production project still need verification.
+
+
+### Classic journal visual refresh
+
+Newsreader serif headings pair with DM Sans controls and the familiar Bricolage wordmark. The welcome and startup screens use a small authored plum journal cover, ivory paper and restrained gold details. Auth/session loading and the first history load share a dedicated opening screen, without artificial delays or sign-out controls. Recovery actions appear only on a genuine loading error. Reduced motion disables the cover arrival and loading-dot animation. Only the Latin weight-variable serif font files are bundled; other scripts use the existing fallback fonts.
+
+The user confirmed phone/PC personal-settings syncing after applying the November migration. This visual release does not require another SQL change. Automated tests distinguish startup from recovery, and phone/desktop renders were checked locally; physical-device appearance remains to be checked.

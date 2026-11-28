@@ -319,6 +319,18 @@ describe('real SDK integration at the network boundary', () => {
     await waitFor(() => expect(screen.queryByText('Cloud moment')).not.toBeInTheDocument())
   })
 
+  it('shows the opening screen while an authenticated journal loads', async () => {
+    const server = backend()
+    const release = server.holdReads('alex')
+    render(<CloudAccount client={server.client} onDemo={() => {}} />)
+    await server.login('alex')
+    expect(await screen.findByRole('heading', { name: /A little space/ })).toBeVisible()
+    expect(screen.getByRole('status')).toHaveTextContent('Opening your journal…')
+    expect(screen.queryByRole('button', { name: 'Sign out' })).not.toBeInTheDocument()
+    await act(async () => release())
+    expect(await screen.findByRole('button', { name: 'Save this moment' })).toBeVisible()
+  })
+
   it('blocks the journal when the first cloud load fails', async () => {
     const server = backend(); server.failReads()
     render(<CloudAccount client={server.client} onDemo={() => {}} />)

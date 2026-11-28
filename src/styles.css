@@ -1,3 +1,5 @@
+@font-face { font-family: 'Newsreader Variable'; font-style: normal; font-weight: 200 800; font-display: swap; src: url('@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Newsreader Variable'; font-style: italic; font-weight: 200 800; font-display: swap; src: url('@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2') format('woff2'); }
 :root {
   font-family: 'DM Sans Variable', sans-serif;
   color: #3e2248;
@@ -907,3 +909,110 @@ input, textarea { caret-color: var(--coral); }
   .welcome-faces { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .primary-button { transition: none; } }
+
+/* Classic journal: literary headlines, ivory paper and a plum cloth cover. */
+:root { --heading: 'Newsreader Variable', Georgia, serif; --ground: #faf7f0; --surface: #f1ebdf; --line: #dfd6c8; --ink: #35243e; --muted: #746776; background: var(--ground); color: var(--ink); }
+h1, .welcome-form h2, .sheet-header h2, .sidebar-message > p { font-variation-settings: normal; font-weight: 450; letter-spacing: -.025em; }
+h1 { line-height: 1.08; }
+.brand { font-family: 'Bricolage Grotesque Variable', sans-serif; font-variation-settings: 'wdth' 100, 'opsz' 32; font-weight: 700; letter-spacing: -.035em; }
+.mood-option > span:not(.mood-tick) { font-family: 'DM Sans Variable', sans-serif; font-size: 12px; font-weight: 500; }
+.primary-button { background: var(--ink); border-radius: 12px; font-weight: 500; }
+.primary-button:hover:not(:disabled) { background: #52365d; }
+.sidebar { background: #2e2036; }
+.sidebar nav button.active { background: #4d3a55; }
+.sidebar-message > p { font-size: 27px; font-style: italic; }
+.checkin-intro h1 { font-size: clamp(36px, 3.8vw, 54px); line-height: 1.03; font-weight: 450; margin-bottom: 8px; }
+.checkin-intro > p { color: var(--muted); }
+.checkin-form { border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; padding: 30px 0 22px; justify-content: flex-start; align-self: start; }
+.mood-options { margin-top: 14px; }
+.mood-option { padding-block: 14px; }
+.mood-option.is-selected { background: #eee7ec; border-radius: 40px 40px 12px 12px; }
+.daily-panel { border: 1px solid var(--line); border-radius: 16px; background: #f1ede4; }
+.daily-panel .section-heading h2 { font-family: var(--heading); font-size: 23px; font-weight: 450; }
+.today-glance > strong { background: transparent; color: var(--ink); font-family: var(--heading); font-weight: 450; font-size: 32px; width: 28px; }
+.streak-seed { border-radius: 50%; background: #e3e7d6; }
+.streak-strip strong { font-weight: 500; }
+.extra-card { border-color: #dfd3c5; border-radius: 12px; background: #eee4d5; }
+.extra-card:nth-child(2) { background: #eae5ed; }
+.extra-card:nth-child(3) { background: #e5e8dd; }
+.extra-card strong { font-size: 21px; font-weight: 450; line-height: 1.05; }
+.extra-card > svg:first-child { color: #786342; }
+.lift-heading h2, .insights h2, .story-reading h3 { font-weight: 450; }
+.sheet-dialog { border-radius: 18px; background: var(--ground); }
+.sheet-header h2 { font-size: 30px; }
+.welcome-page { background: var(--ground); }
+.welcome-story { background: #2e2036; padding: 38px 50px 28px; }
+.welcome-message { padding: 35px 0; display: grid; grid-template-columns: 1fr; }
+.welcome-message h1 { font-size: clamp(44px, 4.7vw, 68px); max-width: 570px; font-weight: 400; }
+.welcome-message h1 span { color: #decaa6; font-style: italic; }
+.welcome-message > p { font-size: 15px; margin-bottom: 24px; }
+.welcome-form-area { background: var(--ground); }
+.welcome-form h2 { font-size: 48px; font-weight: 450; }
+.welcome-form .primary-button { border-radius: 12px; }
+.welcome-form .connect-existing { background: transparent; border-radius: 12px; }
+.journal-cover { position: relative; width: 184px; height: 234px; padding: 12px 12px 12px 19px; background: #4d3658; border-radius: 3px 12px 12px 3px; box-shadow: 9px 15px 27px #170e2026; transform: rotate(-8deg); flex-shrink: 0; --cover-foil: #dfcaa2; }
+.journal-cover::before { content: ''; position: absolute; inset: 0 auto 0 8px; width: 1px; background: #76607e; }
+.journal-cover-frame { height: 100%; padding: 22px 10px 14px; border: 1px solid #99836a; color: var(--cover-foil); text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.journal-cover-frame svg { width: 35px; height: 35px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.journal-cover-frame > span { font-family: var(--heading); font-size: 31px; line-height: .95; }
+.journal-cover-frame small { font-size: 7px; letter-spacing: .06em; }
+.journal-ribbon { position: absolute; right: 23px; bottom: -13px; width: 13px; height: 40px; background: #bba271; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%); }
+.welcome-message .journal-cover { justify-self: center; margin: 15px 0 16px; }
+.opening-page { min-height: 100dvh; padding: 30px 40px; display: flex; flex-direction: column; background: var(--ground); }
+.opening-page header { display: flex; justify-content: center; }
+.opening-content { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; padding: 55px 0 36px; text-align: center; }
+.opening-content .journal-cover { margin-bottom: 48px; animation: journal-arrive .65s cubic-bezier(.16,1,.3,1) both; }
+.opening-content h1 { font-size: clamp(38px, 5vw, 54px); font-weight: 400; margin-bottom: 22px; }
+.opening-content h1 em { color: #8a6b48; font-weight: 400; }
+.opening-content > p { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 13px; }
+.opening-pulse { width: 6px; height: 6px; border-radius: 50%; background: #8a6b48; animation: opening-breathe 1.4s ease-in-out infinite alternate; }
+.opening-page footer { padding: 20px 0 5px; color: var(--muted); text-align: center; font-size: 11px; }
+@keyframes journal-arrive { from { transform: translateY(12px) rotate(-12deg); } to { transform: translateY(0) rotate(-8deg); } }
+@keyframes opening-breathe { from { opacity: .35; } to { opacity: 1; } }
+@media (min-width: 761px) {
+  .today-layout { grid-template-rows: auto auto minmax(60px, 1fr); align-content: start; }
+  .lift-invitation { align-self: start; }
+  .welcome-message { grid-template-columns: 1fr 190px; column-gap: 18px; align-items: center; }
+  .welcome-message h1 { grid-column: 1 / -1; }
+  .welcome-message > p { grid-column: 1; }
+  .welcome-message .journal-cover { grid-column: 2; grid-row: 2; width: 154px; height: 204px; }
+}
+@media (max-width: 760px) {
+  .checkin-intro h1 { font-size: 37px; line-height: .98; margin-bottom: 2px; }
+  .checkin-form { padding: 13px 0 8px; }
+  .mood-option { padding-top: 8px; }
+  .today-glance > strong { font-size: 30px; }
+  .extra-card strong { font-size: 19px; }
+  .daily-panel .extra-card { padding: 12px 10px; }
+  .sidebar nav { background: var(--ground); }
+  .sidebar nav button { border-radius: 12px; }
+  .sidebar nav button.active { background: #eae4db; }
+  .welcome-story { min-height: 250px; padding: 24px; }
+  .welcome-message { padding: 25px 0 12px; grid-template-columns: 1fr 100px; gap: 8px; align-items: center; }
+  .welcome-message h1 { font-size: 34px; margin: 0; grid-column: 1; }
+  .welcome-story .welcome-message h1 span { color: #decaa6; }
+  .welcome-message > p { display: none; }
+  .welcome-message .journal-cover { grid-column: 2; grid-row: 1; width: 82px; height: 110px; padding: 7px 7px 7px 11px; margin: 0; }
+  .welcome-message .journal-cover-frame { padding: 8px 3px; }
+  .welcome-message .journal-cover-frame svg { width: 19px; height: 19px; }
+  .welcome-message .journal-cover-frame > span { font-size: 17px; }
+  .welcome-message .journal-cover-frame small { font-size: 4px; }
+  .welcome-message .journal-ribbon { width: 7px; right: 12px; bottom: -7px; height: 23px; }
+  .welcome-form-area { border-radius: 0; padding: 26px 24px; }
+  .welcome-form h2 { font-size: 36px; margin-bottom: 14px; }
+  .opening-page { padding: 28px 24px 20px; }
+  .opening-page .brand { font-size: 24px; }
+  .opening-content .journal-cover { width: 160px; height: 208px; margin-bottom: 40px; }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  .welcome-story { min-height: 185px; }
+  .welcome-message { padding-top: 15px; }
+  .welcome-message h1 { font-size: 30px; }
+  .welcome-message .journal-cover { height: 88px; width: 70px; }
+  .welcome-message .journal-cover-frame small { display: none; }
+  .opening-content { padding-block: 30px; }
+  .opening-content .journal-cover { width: 126px; height: 166px; margin-bottom: 28px; }
+  .opening-content .journal-cover-frame { padding: 14px 7px; }
+  .opening-content .journal-cover-frame > span { font-size: 25px; }
+}
+@media (prefers-reduced-motion: reduce) { .opening-content .journal-cover, .opening-pulse { animation: none; } }

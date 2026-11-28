@@ -266,3 +266,10 @@ Check-ins have no time selector; their save timestamp appears in History. Legacy
 ## November 2026 personal collection refresh
 
 Welcome uses a deeper plum field with a compact line of angled expressive faces and a pale rounded entry area on phone. Interior cards use paper, lilac and sage to distinguish reading, word play and matching. Today keeps a small visit sprout beside the moment summary on phone; desktop groups visits and a daily evidence-informed wellbeing practice in the side panel. Personal reason chips form a bounded scrolling collection, with explicit add and edit/delete controls. Never imply a streak means a happier person. Success confirmations last two seconds; deletion Undo remains available. Games load on demand.
+
+
+## Classic journal direction (November 28)
+
+The user requested a more premium, classic appearance after the first refresh. Main headlines and reading titles now use self-hosted Newsreader Variable (weight axis), with real italic for literary emphasis. DM Sans retains controls, body copy and mood labels; the Bricolage wordmark uses an open width. Ivory #faf7f0, plum #35243e, muted plum #746776, paper #f1ebdf and line #dfd6c8 replace the previous peach-heavy frame. Restrained gold #dfcaa2 belongs to the authored journal-cover illustration, with a single soft shadow to suggest its physical form. This is a deliberate exception to the earlier flat-surface rule for that illustration only.
+
+The check-in uses editorial dividers instead of a large rounded container. Side summaries remain on softly bordered paper. The daily reading and game cards keep muted category colors and serif titles. Startup shows a centered cloth-cover journal and a brief status; the cover arrives once and a small status dot breathes until loaded. Both honor reduced motion. No fake minimum loading time, estimated progress or sign-out action appears during ordinary startup. Genuine failures keep existing recovery controls.

@@ -3,13 +3,15 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowRight, Heart, Mail, MonitorSmartphone, RotateCcw } from 'lucide-react'
 import type { FormEvent } from 'react'
 import type { Session, SupabaseClient } from '@supabase/supabase-js'
-import { Brand, MoodFace } from './Icons'
+import { Brand } from './Icons'
 import JournalApp from './JournalApp'
+import OpeningJournal from './OpeningJournal'
+import JournalCover from './JournalCover'
 import SessionRecovery from './SessionRecovery'
 import DeviceConnections from './DeviceConnections'
 import ConnectJournal from './ConnectJournal'
 import { cloudChanges, cloudRepository, mergeCloudChanges } from './cloud'
-import { MOODS, readJournal } from './model'
+import { readJournal } from './model'
 import type { Journal } from './model'
 
 type CloudState = { owner: string; journalOwner: string | null; connections: boolean; journal: Journal | null; error: string; loading: boolean }
@@ -171,7 +173,9 @@ export default function CloudAccount({ client, createDeviceClient, setupError = 
     finally { starting.current = false; setSending(false) }
   }
 
-  if (authLoading) return <div className="account-loading"><Brand /><p role="status">Opening your journal…</p></div>
+  if (authLoading) return <OpeningJournal />
+
+  if (user && (cloud.owner !== user.id || !cloud.journal) && !cloud.error) return <OpeningJournal />
 
   if (user && (cloud.owner !== user.id || !cloud.journal)) return <div className="recovery-page"><Brand /><div className="recovery-content"><h1>A moment<br />to reconnect.</h1>{cloud.error ? <><p role="alert" className="error-message">{cloud.error}</p><button className="primary-button" onClick={() => { void refresh() }}>Retry loading <RotateCcw size={18} /></button></> : <p role="status">Opening your journal…</p>}<button className="text-button" onClick={() => { void signOut().catch(error => setCloud(current => ({ ...current, error: error.message }))) }}>Sign out</button></div></div>
 
@@ -181,7 +185,7 @@ export default function CloudAccount({ client, createDeviceClient, setupError = 
   }} />
 
   return <div className="welcome-page">
-    <section className="welcome-story"><Brand /><div className="welcome-message"><h1>A little pause.<br />{' '}With you, <span>anywhere.</span></h1><p>Your feelings, your rhythm.<br />One journal, wherever the day takes you.</p><div className="welcome-faces" aria-hidden="true">{MOODS.map(mood => <MoodFace key={mood.id} mood={mood.id} />)}</div></div><p className="welcome-signoff"><Heart size={16} /> Small moments. A little more in tune.</p></section>
+    <section className="welcome-story"><Brand /><div className="welcome-message"><h1>A little pause.<br />{' '}With you, <span>anywhere.</span></h1><p>Your feelings, your rhythm.<br />One journal, wherever the day takes you.</p><JournalCover /></div><p className="welcome-signoff"><Heart size={16} /> Small moments. A little more in tune.</p></section>
     <section className="welcome-form-area">{connectMode ? <ConnectJournal client={client} createDeviceClient={createDeviceClient} onBack={() => setConnectMode(false)} /> : !emailMode ? <form className="welcome-form" aria-busy={sending} onSubmit={startSession}>
       <h2>Your journal.<br /> Your little space.</h2>
       <p>Choose a username to start, or open an existing journal.</p>

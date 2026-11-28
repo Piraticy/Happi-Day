@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import type { SaveResult } from './CheckIn'
 import { ArrowRight, BookOpen, Check, Heart, House, LogOut, RotateCcw, ShieldCheck, SlidersHorizontal, Sprout, X } from 'lucide-react'
 import CheckIn from './CheckIn'
+import JournalCover from './JournalCover'
 import usePersonal from './usePersonal'
 import { currentStreak } from './personal'
 import Wellbeing from './Wellbeing'
@@ -13,7 +14,7 @@ import LittleLifts from './LittleLifts'
 import DailyExtras from './DailyExtras'
 import History, { EntryList } from './History'
 import Insights from './Insights'
-import { Brand, MoodFace } from './Icons'
+import { Brand } from './Icons'
 import { DEMO_KEY, freshJournal, localDay, MOODS, readJournal, writeJournal } from './model'
 import type { Entry, Journal } from './model'
 
@@ -135,7 +136,7 @@ export default function JournalApp({ cloud, onCloudLogin }: { cloud?: CloudView;
   if (!active) return <div className="welcome-page">
     <section className="welcome-story">
       <Brand />
-      <div className="welcome-message"><h1>A little pause.<br />{' '}A little more <span>you.</span></h1><p>Life is a mix of feelings.<br />Make a little space for yours.</p><div className="welcome-faces" aria-hidden="true">{MOODS.map(mood => <MoodFace key={mood.id} mood={mood.id} />)}</div></div>
+      <div className="welcome-message"><h1>A little pause.<br />{' '}A little more <span>you.</span></h1><p>Life is a mix of feelings.<br />Make a little space for yours.</p><JournalCover /></div>
       <p className="welcome-signoff"><Heart size={16} /> Small moments. A little more in tune.</p>
     </section>
     <section className="welcome-form-area">
