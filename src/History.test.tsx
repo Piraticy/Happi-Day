@@ -1,6 +1,7 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { expect, it, vi } from 'vitest'
 import History from './History'
+import { MOODS, REASONS } from './model'
 import type { Entry } from './model'
 
 it('shows one month of cells and selects only that day’s moments', () => {
@@ -70,4 +71,37 @@ it('downloads the complete saved history on desktop', async () => {
   expect(click).toHaveBeenCalledOnce()
   expect(JSON.parse(await file!.text()).entries).toEqual([{ id: 'saved', timestamp: '2026-11-11T12:00:00.000Z', mood: 'good', reasons: ['Friends'], note: 'A private moment' }])
   objectUrl.mockRestore(); click.mockRestore()
+})
+
+
+it('keeps every saved mood, reason, note and timestamp reachable across months and local midnight', () => {
+  const dates = [new Date(2026, 9, 31, 23, 59), new Date(2026, 10, 1, 0, 1), new Date(2026, 11, 1, 0, 1)]
+  const entries: Entry[] = dates.flatMap((date, day) => MOODS.map((mood, index) => ({
+    id: `${day}-${index}`, timestamp: new Date(date.getTime() + index * 1000).toISOString(), mood: mood.id,
+    reasons: REASONS.slice(index % 3, index % 3 + 3), note: `Saved words ${day}-${index}: Garden, music & café.`,
+  })))
+  const original = JSON.stringify(entries)
+  render(<History entries={entries} onDelete={() => true} onCheckIn={() => {}} />)
+  expect(screen.getByText('15 moments kept in your journal. Select a day to explore.')).toBeVisible()
+  for (let day = 0; day < dates.length; day++) {
+    const date = dates[day]
+    const month = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`
+    fireEvent.change(screen.getByLabelText('Jump to month'), { target: { value: month } })
+    const label = date.toLocaleDateString([], { month: 'long', day: 'numeric', year: 'numeric' })
+    fireEvent.click(screen.getByRole('button', { name: `${label}: 5 moments. Low, Down, Okay, Good, Great` }))
+    const articles = screen.getAllByRole('article')
+    expect(articles).toHaveLength(5)
+    for (const entry of entries.filter(item => item.id.startsWith(`${day}-`))) {
+      const article = screen.getByText(entry.note).closest('article')!
+      expect(article).toHaveAttribute('aria-label', `${MOODS.find(mood => mood.id === entry.mood)!.label} check-in`)
+      expect(within(article).getByText(entry.reasons.join(' · '))).toBeVisible()
+      expect(article.querySelector('time')).toHaveAttribute('datetime', entry.timestamp)
+      fireEvent.click(within(article).getByRole('button', { name: 'Read note' }))
+      const detail = screen.getByRole('dialog', { name: 'Your moment' })
+      expect(detail).toHaveTextContent(entry.note)
+      expect(detail).toHaveTextContent(entry.reasons.join(' · '))
+      fireEvent.click(within(detail).getByRole('button', { name: 'Close your moment' }))
+    }
+  }
+  expect(JSON.stringify(entries)).toBe(original)
 })
