@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "newsreader variable",
+        "files": [
+          "src/styles.css"
+        ],
+        "createdAt": "2026-11-28T06:40:03.642Z",
+        "reason": "Codex design decision: the requested classic refresh intentionally uses Newsreader for headings; DESIGN.md Classic journal direction documents this choice."
+      }
+    ]
+  }
+}
