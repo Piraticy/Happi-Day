@@ -105,3 +105,43 @@ it('keeps every saved mood, reason, note and timestamp reachable across months a
   }
   expect(JSON.stringify(entries)).toBe(original)
 })
+
+
+it('swipes months from date cells without opening a day or bubbling to page navigation', () => {
+  const onOpenDay = vi.fn(), pageSwipe = vi.fn()
+  vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: true })))
+  try {
+    render(<div onPointerDown={pageSwipe} onPointerUp={pageSwipe}><History entries={[{ id: 'last', timestamp: '2026-12-31T12:00:00.000Z', mood: 'good', note: '', reasons: [] }]} onDelete={() => true} onCheckIn={() => {}} onOpenDay={onOpenDay} /></div>)
+    const cell = screen.getByRole('button', { name: /December 31, 2026: 1 moment/ })
+    fireEvent.pointerDown(cell, { pointerType: 'touch', isPrimary: true, clientX: 280, clientY: 150 })
+    fireEvent.pointerUp(cell, { pointerType: 'touch', isPrimary: true, clientX: 100, clientY: 155 })
+    expect(screen.getByRole('heading', { name: 'January 2027' })).toBeVisible()
+    const january = screen.getByRole('button', { name: /January 1, 2027: 0 moments/ })
+    fireEvent.click(january, { detail: 1 })
+    expect(onOpenDay).not.toHaveBeenCalled()
+    fireEvent.pointerDown(january, { pointerType: 'touch', isPrimary: true, clientX: 100, clientY: 150 })
+    fireEvent.pointerUp(january, { pointerType: 'touch', isPrimary: true, clientX: 280, clientY: 152 })
+    expect(screen.getByRole('heading', { name: 'December 2026' })).toBeVisible()
+    expect(pageSwipe).not.toHaveBeenCalled()
+    const december = screen.getByRole('button', { name: /December 31, 2026: 1 moment/ })
+    fireEvent.click(december, { detail: 0 })
+    expect(onOpenDay).toHaveBeenCalledWith('2026-12-31', 'all')
+    onOpenDay.mockClear()
+    fireEvent.pointerDown(december, { pointerType: 'touch', isPrimary: true, clientX: 100, clientY: 150 })
+    fireEvent.pointerUp(december, { pointerType: 'touch', isPrimary: true, clientX: 103, clientY: 151 })
+    fireEvent.click(december)
+    expect(onOpenDay).toHaveBeenCalledWith('2026-12-31', 'all')
+  } finally { vi.unstubAllGlobals() }
+})
+
+it('ignores vertical, short, cancelled, secondary-touch and mouse drags in the calendar', () => {
+  render(<History entries={[{ id: 'saved', timestamp: '2026-11-11T12:00:00.000Z', mood: 'good', note: '', reasons: [] }]} onDelete={() => true} onCheckIn={() => {}} />)
+  const table = screen.getByRole('table')
+  const start = { pointerType: 'touch', isPrimary: true, clientX: 280, clientY: 100 }
+  fireEvent.pointerDown(table, start); fireEvent.pointerUp(table, { ...start, clientX: 100, clientY: 300 })
+  fireEvent.pointerDown(table, start); fireEvent.pointerUp(table, { ...start, clientX: 250 })
+  fireEvent.pointerDown(table, start); fireEvent.pointerCancel(table); fireEvent.pointerUp(table, { ...start, clientX: 100 })
+  fireEvent.pointerDown(table, { ...start, isPrimary: false }); fireEvent.pointerUp(table, { ...start, isPrimary: false, clientX: 100 })
+  fireEvent.pointerDown(table, { ...start, pointerType: 'mouse' }); fireEvent.pointerUp(table, { ...start, pointerType: 'mouse', clientX: 100 })
+  expect(screen.getByRole('heading', { name: 'November 2026' })).toBeVisible()
+})

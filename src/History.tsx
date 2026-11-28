@@ -3,6 +3,7 @@ import { ArrowRight, BookOpen, ChevronLeft, ChevronRight, Trash2 } from 'lucide-
 import { localDay, MOODS } from './model'
 import type { Entry } from './model'
 import Panel from './Panel'
+import useSectionSwipe from './useSectionSwipe'
 import Insights from './Insights'
 import { MoodFace } from './Icons'
 import type { SaveResult } from './CheckIn'
@@ -58,6 +59,7 @@ export default function History({ entries, onDelete, onCheckIn, onOpenDay, daySh
     const date = new Date(start.getFullYear(), start.getMonth() + direction, 1, 12)
     changeMonth(localDay(date).slice(0, 7))
   }
+  const monthSwipe = useSectionSwipe(shiftMonth, { allowButtons: true })
   function exportHistory() {
     const url = URL.createObjectURL(new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), entries }, null, 2)], { type: 'application/json' }))
     const link = document.createElement('a')
@@ -72,7 +74,7 @@ export default function History({ entries, onDelete, onCheckIn, onOpenDay, daySh
     <div className="calendar-layout">
       <section className="calendar-paper" aria-label="Mood calendar">
         <div className="calendar-heading"><div><h2 aria-live="polite">{monthLabel}</h2><span>{monthCount} {monthCount === 1 ? 'moment' : 'moments'} this month</span></div><div className="calendar-controls"><button type="button" className="icon-button" aria-label="Previous month" onClick={() => shiftMonth(-1)}><ChevronLeft size={18} /></button><button type="button" className="text-button" aria-label="Go to current month" onClick={() => { const today = localDay(new Date()); setMonth(today.slice(0, 7)); setSelected(today) }}>Today</button><button type="button" className="icon-button" aria-label="Next month" onClick={() => shiftMonth(1)}><ChevronRight size={18} /></button></div></div>
-        <table className="mood-calendar"><caption className="sr-only">{monthLabel} mood calendar. Select a date to read its moments.</caption><thead><tr>{['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(day => <th key={day} scope="col">{day}</th>)}</tr></thead><tbody>{Array.from({ length: weeks }, (_, week) => <tr key={week}>{Array.from({ length: 7 }, (_, column) => {
+        <table className="mood-calendar" onPointerDown={event => { event.stopPropagation(); monthSwipe.onPointerDown(event) }} onPointerUp={event => { event.stopPropagation(); monthSwipe.onPointerUp(event) }} onPointerCancel={event => { event.stopPropagation(); monthSwipe.onPointerCancel() }} onClickCapture={monthSwipe.onClickCapture}><caption className="sr-only">{monthLabel} mood calendar. Select a date to read its moments.</caption><thead><tr>{['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(day => <th key={day} scope="col">{day}</th>)}</tr></thead><tbody>{Array.from({ length: weeks }, (_, week) => <tr key={week}>{Array.from({ length: 7 }, (_, column) => {
           const dayNumber = week * 7 + column - offset + 1
           if (dayNumber < 1 || dayNumber > length) return <td key={column} className="calendar-blank" />
           const day = `${month}-${String(dayNumber).padStart(2, '0')}`
