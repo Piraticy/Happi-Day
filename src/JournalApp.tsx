@@ -3,6 +3,10 @@ import type { ReactNode } from 'react'
 import type { SaveResult } from './CheckIn'
 import { ArrowRight, BookOpen, Check, Heart, House, LogOut, RotateCcw, ShieldCheck, SlidersHorizontal, Sprout, X } from 'lucide-react'
 import CheckIn from './CheckIn'
+import usePersonal from './usePersonal'
+import { currentStreak } from './personal'
+import Wellbeing from './Wellbeing'
+import type { SupabaseClient } from '@supabase/supabase-js'
 import Panel from './Panel'
 import useSectionSwipe from './useSectionSwipe'
 import LittleLifts from './LittleLifts'
@@ -22,7 +26,7 @@ function load(): { journal: Journal | null; error: string } {
 }
 
 export type CloudView = {
-  journal: Journal; identity: string; busy: boolean; refreshing: boolean; error: string;
+  personalClient?: SupabaseClient; ownerId?: string; journal: Journal; identity: string; busy: boolean; refreshing: boolean; error: string;
   save: (before: Journal, next: Journal) => Promise<void>;
   signOut: () => Promise<void>; refresh: () => void; accountControls: ReactNode;
 }
@@ -47,14 +51,29 @@ export default function JournalApp({ cloud, onCloudLogin }: { cloud?: CloudView;
   const mainRef = useRef<HTMLElement>(null)
   const journal = cloud?.journal ?? loaded.journal ?? freshJournal()
   const todayEntries = journal.entries.filter(entry => localDay(new Date(entry.timestamp)) === localDay(now))
+  const personal = usePersonal(cloud?.ownerId ?? 'demo', now, active, cloud?.personalClient)
+  const streak = currentStreak(personal.items, now)
   const latestToday = [...todayEntries].sort((a, b) => b.timestamp.localeCompare(a.timestamp))[0]
 
 
   useEffect(() => {
-    const update = () => setNow(new Date())
+    if (!notice || deleted) return
+    const timer = window.setTimeout(() => setNotice(''), 2000)
+    return () => clearTimeout(timer)
+  }, [notice, deleted])
+
+  useEffect(() => {
+    let midnight: number
+    const update = () => {
+      const date = new Date(); setNow(date); clearTimeout(midnight)
+      const next = new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1)
+      midnight = window.setTimeout(update, next.getTime() - date.getTime() + 30)
+    }
+    update()
     const timer = window.setInterval(update, 30_000)
     window.addEventListener('focus', update)
-    return () => { window.clearInterval(timer); window.removeEventListener('focus', update) }
+    document.addEventListener('visibilitychange', update)
+    return () => { window.clearInterval(timer); clearTimeout(midnight); document.removeEventListener('visibilitychange', update); window.removeEventListener('focus', update) }
   }, [])
 
   useEffect(() => {
@@ -166,8 +185,8 @@ export default function JournalApp({ cloud, onCloudLogin }: { cloud?: CloudView;
         <div className="page-view" role="region" aria-label="Journal pages" {...swipe}>
           <div className="today-layout" hidden={view !== 'today'}>
             <div className="page-intro checkin-intro"><h1>How are you<br />feeling today?</h1><p>A little check-in. A little more in tune.</p></div>
-            <aside className="daily-panel"><div className="section-heading"><h2>Today, as it happens</h2></div><div className="today-glance"><strong>{todayEntries.length}</strong><span><b>{todayEntries.length === 1 ? 'moment today' : 'moments today'}</b><small>{latestToday ? `Latest: ${MOODS.find(mood => mood.id === latestToday.mood)?.label} at ${new Date(latestToday.timestamp).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}` : 'A fresh page for you.'}</small></span></div><Insights entries={journal.entries} /><DailyExtras now={now} /><button className="today-moments-button" type="button" aria-haspopup="dialog" onClick={() => setPanel('moments')}><BookOpen size={18} /><span>Today’s moments</span><span className="moment-count">{todayEntries.length}</span><ArrowRight size={16} /></button></aside>
-            <CheckIn onSave={entry => afterSave(save({ ...journal, entries: [...journal.entries, entry] }), () => { setNow(new Date()); setNotice('A little moment, saved.'); setDeleted(null) })} />
+            <aside className="daily-panel"><div className="section-heading"><h2>Today, as it happens</h2></div><div className="today-glance"><strong>{todayEntries.length}</strong><span><b>{todayEntries.length === 1 ? 'moment today' : 'moments today'}</b><small>{latestToday ? `Latest: ${MOODS.find(mood => mood.id === latestToday.mood)?.label} at ${new Date(latestToday.timestamp).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}` : 'A fresh page for you.'}</small></span></div><div className="streak-strip"><span className="streak-seed" aria-hidden="true"><Sprout size={22} /></span><span><strong>{streak} {streak === 1 ? 'day' : 'days'} of showing up</strong><small>A little return to yourself.</small></span></div><Wellbeing now={now} /><Insights entries={journal.entries} /><DailyExtras now={now} /><button className="today-moments-button" type="button" aria-haspopup="dialog" onClick={() => setPanel('moments')}><BookOpen size={18} /><span>Today’s moments</span><span className="moment-count">{todayEntries.length}</span><ArrowRight size={16} /></button></aside>
+            <CheckIn savedReasons={personal.reasons} onAddReason={personal.addReason} onRemoveReason={personal.removeReason} onSave={entry => afterSave(save({ ...journal, entries: [...journal.entries, entry] }), () => { setNow(new Date()); setNotice('A little moment, saved.'); setDeleted(null) })} />
             <button type="button" className="lift-invitation" onClick={() => navigate('lifts')}><Sprout size={20} /><span>A small idea for your day<span>Discover your daily little lifts</span></span><ArrowRight size={18} /></button>
           </div>
           {view === 'lifts' && <LittleLifts key={localDay(now)} entries={journal.entries} now={now} />}
@@ -178,7 +197,7 @@ export default function JournalApp({ cloud, onCloudLogin }: { cloud?: CloudView;
     {panel && <Panel title={panel === 'moments' ? 'Today’s moments' : 'Your journal'} onClose={() => setPanel(null)}>
       {errorBanner}
       {panel === 'moments' && (todayEntries.length ? <EntryList entries={todayEntries} onDelete={removeEntry} /> : <div className="today-empty"><Heart size={24} /><p>A fresh page for today.</p><span>Your first check-in will live here.</span></div>)}
-      {panel === 'account' && <><p className="account-summary">{cloud ? cloud.identity : `Demo · ${journal.name}`}</p>{cloud?.accountControls}{onCloudLogin && <button className="text-button" type="button" onClick={onCloudLogin}>Sign in to your journal</button>}<button className="text-button account-leave" disabled={cloud?.busy} onClick={leave}><LogOut size={18} />{cloud ? 'Sign out' : 'Leave demo'}</button></>}
+      {panel === 'account' && <><p className="account-summary">{cloud ? cloud.identity : `Demo · ${journal.name}`}</p>{personal.error && <p role="alert">{personal.error}</p>}{personal.localOnly && <p>Personal reasons and visits are saved on this device. Shared settings will resume when available.</p>}{cloud?.accountControls}{onCloudLogin && <button className="text-button" type="button" onClick={onCloudLogin}>Sign in to your journal</button>}<button className="text-button account-leave" disabled={cloud?.busy} onClick={leave}><LogOut size={18} />{cloud ? 'Sign out' : 'Leave demo'}</button></>}
       {confirmation}
     </Panel>}
     {!panel && confirmation}

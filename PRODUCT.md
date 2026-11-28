@@ -46,6 +46,9 @@ The initial repository contains README.md and an MIT LICENSE. There is no existi
 
 - Keep a check-in brief and easy to complete.
 - Let people express their own reason.
-- Let people save a moment whenever they choose, with no daily target.
+- Let people save a moment whenever they choose, with no daily target. A voluntary visit streak counts consecutive local calendar days, without mood targets or penalties.
 - Keep the interface mobile-friendly.
 - Be explicit about the local demo's limitations.
+
+
+Personal reasons can be added, automatically remembered from saved free text, and removed from future choices without modifying old entries. Personal reasons and visited calendar dates use a dedicated private cloud table after the November 2026 migration, with local storage fallback. Daily wellbeing practices cite NHS and WHO guidance and never guarantee constant happiness. Games include a word puzzle and a matching-pairs game; both load on demand.

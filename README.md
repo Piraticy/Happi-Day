@@ -16,7 +16,7 @@ A mood journal for small daily check-ins, private cloud history, and gentle well
 - An installable web app with its own window and app icon. The install button hides after confirmed installation, across reloads in the same browser profile, and inside standalone app windows.
 - New-release prompts on open phone, PC and installed-app sessions, with **Update now** and **Later**.
 - Touch swipes between Today, Little lifts and History outside forms and controls; swipe across the Little lifts activity card to page through ideas and across the extra reason prompts to browse them. Drag a panel header down, press Escape, or use its close button. Arrow keys move focus through navigation.
-- **Little lifts:** 31 original wellbeing suggestions that rotate daily. Start with one activity, increase to two and at most three across distinct check-in days, and optionally try other ideas. View one daily activity at a time with Previous/Next controls. Activities are always optional; the library eventually repeats. Twelve longer humor stories with a revealable ending and a daily word puzzle with an optional hint open from compact cards on Today and Little lifts.
+- **Little lifts:** 31 original wellbeing suggestions that rotate daily. Start with one activity, increase to two and at most three across distinct check-in days, and optionally try other ideas. View one daily activity at a time with Previous/Next controls. Activities are always optional; the library eventually repeats. Sixteen original humor stories with a revealable ending and an expanded daily word puzzle with an optional hint and a daily six-pair memory game open from compact cards on Today and Little lifts.
 - Username sessions backed by Supabase, with private cloud saves and remembered browser sessions.
 - Connect an existing phone journal to a PC using a private, one-use code; no email or password required. Requires the additional device-connection migration.
 - Optional verified email recovery and explicit import of browser-local demo entries.
@@ -160,3 +160,18 @@ Free Supabase projects can pause after a week of inactivity and require resuming
 ## License
 
 [MIT](LICENSE) · Copyright 2026 Piraticy.
+
+
+## Personal reasons and visit streaks (November 2026)
+
+Run [`supabase/migrations/202611280001_personal_settings.sql`](supabase/migrations/202611280001_personal_settings.sql) once in the Supabase SQL editor after the device-connection migrations, then reload the app on each device. This adds a private settings table and a restricted save function; existing mood entries are untouched. No service-role key belongs in Vercel or the browser.
+
+In **Your reason**, tap **+** to remember a reusable reason, or type your words and save a mood: new words automatically join the collection (commas separate reasons). **Edit reasons** removes any chip from future choices; past journal entries stay intact. Extra/custom choices are saved in the entry note to retain compatibility with existing entry constraints. Labels match without case differences. The reason collection scrolls inside its panel so it can grow without expanding the dashboard.
+
+A visit counts when an active journal is opened, at most once per device-local calendar date. Midnight begins a new day (not a rolling 24-hour window), including when the app remains open. Consecutive visited days make the current streak; a missed day restarts at one on return. Past visits before this release cannot be reconstructed. Dates use each device’s timezone, so travel or clock changes can affect the count. The streak is a gentle invitation, not a daily mood target.
+
+Personal settings are saved locally per journal owner and, after the SQL update, synced every 15 seconds while visible and online, plus on focus/reconnection. Shared reason deletions are retained as inactive rows so older devices cannot silently bring them back; newer edits win. Without the migration, settings work on the current device and Journal options explains that limitation. Reload after applying SQL. Local settings need browser storage; failed writes are reported in Journal options. Mood entry saves remain separate.
+
+The saved-moment message clears after two seconds; deletion confirmations retain Undo until dismissed or replaced. Word and memory games load only when opened, use no new package, and run locally. Game progress resets when the game closes. Sixteen original stories rotate daily, including four longer comedy scenes. Wellbeing practices link to NHS Five Steps to Mental Wellbeing and WHO Doing What Matters; they support everyday wellbeing without promising permanent happiness.
+
+Verification: automated checks cover reason persistence/deletion, duplicate labels, midnight/year/gap streak boundaries, migration fallback, remote setting merges and memory matching. Rendered welcome, dashboard, reason panel, Little lifts and game views were checked at phone sizes and 1440×900 in headless Chrome. Physical-phone behavior and the new SQL against the production project still need verification.

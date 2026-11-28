@@ -1,21 +1,23 @@
 import { useRef, useState } from 'react'
-import { ArrowRight, Check, ChevronDown } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown, Plus, X } from 'lucide-react'
 import { makeEntry, MOODS, REASONS } from './model'
 import type { Entry, Mood } from './model'
 import Panel from './Panel'
 import { MoodFace } from './Icons'
 
 export type SaveResult = boolean | Promise<boolean>
-type Props = { onSave: (entry: Entry) => SaveResult }
+type Props = { onSave: (entry: Entry) => SaveResult; savedReasons?: string[]; onAddReason?: (reason: string) => void; onRemoveReason?: (reason: string) => void }
 const REASON_PROMPTS = ['Weather', 'Money', 'Movement', 'Food', 'Study', 'Travel', 'Home', 'Relationships', 'Music', 'A small win']
 
-export default function CheckIn({ onSave }: Props) {
+export default function CheckIn({ onSave, savedReasons = [...REASONS, ...REASON_PROMPTS], onAddReason, onRemoveReason }: Props) {
   const [mood, setMood] = useState<Mood | null>(null)
   const [reasons, setReasons] = useState<string[]>([])
   const [note, setNote] = useState('')
   const [detailsOpen, setDetailsOpen] = useState(false)
   const [formError, setFormError] = useState('')
   const [saving, setSaving] = useState(false)
+  const [editing, setEditing] = useState(false)
+  const [newReason, setNewReason] = useState('')
   const pending = useRef(false)
   const retry = useRef<{ signature: string; entry: Entry } | null>(null)
   const descriptions: Record<Mood, string> = {
@@ -36,7 +38,7 @@ export default function CheckIn({ onSave }: Props) {
       const entry = retry.current?.signature === signature ? retry.current.entry : makeEntry(mood ?? '', reasons, note)
       retry.current = { signature, entry }
       const result = onSave(entry)
-      if (typeof result === 'boolean' ? result : await result) { setMood(null); setReasons([]); setNote(''); setDetailsOpen(false); setFormError(''); retry.current = null }
+      if (typeof result === 'boolean' ? result : await result) { note.split(',').map(value => value.trim()).filter(Boolean).forEach(value => onAddReason?.(value)); setMood(null); setReasons([]); setNote(''); setDetailsOpen(false); setFormError(''); retry.current = null }
     } catch (error) { setFormError((error as Error).message) }
     finally { pending.current = false; setSaving(false) }
   }}>
@@ -54,16 +56,20 @@ export default function CheckIn({ onSave }: Props) {
     <button type="button" className="reason-toggle" aria-expanded={detailsOpen} aria-controls="checkin-reasons" disabled={saving} onClick={() => setDetailsOpen(current => !current)}><span>{detailsOpen ? 'Your reason' : reasons.length || note ? 'Edit your reason' : 'Add a reason'} <span>optional</span></span><ChevronDown size={17} /></button>
     {detailsOpen && <Panel title="Your reason" onClose={() => setDetailsOpen(false)}><fieldset id="checkin-reasons" className="reason-fieldset">
       <legend>What’s behind it? <span>optional</span></legend>
-      <div className="reason-options">{REASONS.map(reason => <button type="button" disabled={saving} key={reason} aria-pressed={reasons.includes(reason)} onClick={() => setReasons(current => current.includes(reason) ? current.filter(item => item !== reason) : [...current, reason])}>{reason}</button>)}</div>
-      <p className="reason-prompt-label">More ideas for your own words <span>Swipe for more</span></p>
-      <div className="reason-prompts" role="group" aria-label="More reason ideas, scroll sideways">{REASON_PROMPTS.map(prompt => { const selected = note.toLowerCase().split(/,\s*/).includes(prompt.toLowerCase()); return <button type="button" disabled={saving || selected} aria-pressed={selected} key={prompt} onClick={() => setNote(current => {
-        if (current.toLowerCase().split(/,\s*/).includes(prompt.toLowerCase())) return current
-        const next = current.trim() ? `${current.trim()}, ${prompt.toLowerCase()}` : prompt
-        return next.length <= 500 ? next : current
-      })}>{prompt}</button> })}</div>
+      <div className="reason-library-heading"><span>Your collection</span>{onRemoveReason && <button className="text-button" type="button" onClick={() => setEditing(value => !value)}>{editing ? 'Finish editing' : 'Edit reasons'}</button>}</div>
+      <div className="reason-library">{savedReasons.map(reason => {
+        const preset = REASONS.includes(reason)
+        const selected = preset ? reasons.includes(reason) : note.toLowerCase().split(/,\s*/).includes(reason.toLowerCase())
+        return <span className="reason-chip" key={reason}><button type="button" disabled={saving} aria-pressed={selected} onClick={() => {
+          if (preset) setReasons(current => current.includes(reason) ? current.filter(item => item !== reason) : [...current, reason])
+          else if (!selected) setNote(current => { const next = current.trim() ? `${current.trim()}, ${reason.toLowerCase()}` : reason; return next.length <= 500 ? next : current })
+          else setNote(current => current.split(/,\s*/).filter(item => item.toLowerCase() !== reason.toLowerCase()).join(', '))
+        }}>{reason}</button>{editing && <button type="button" className="reason-remove" aria-label={`Delete reason ${reason}`} onClick={() => onRemoveReason?.(reason)}><X size={14} /></button>}</span>
+      })}</div>
+      {onAddReason && <div className="add-reason-row"><label className="sr-only" htmlFor="new-reason">New reusable reason</label><input id="new-reason" value={newReason} maxLength={80} placeholder="Add a reason of your own" onChange={event => setNewReason(event.target.value)} onKeyDown={event => { if (event.key === 'Enter') { event.preventDefault(); if (newReason.trim()) { onAddReason(newReason); setNewReason('') } } }} /><button type="button" className="icon-button" aria-label="Add reusable reason" disabled={!newReason.trim()} onClick={() => { onAddReason(newReason); setNewReason('') }}><Plus size={20} /></button></div>}
       <label className="sr-only" htmlFor="custom-reason">Your own reason</label>
       <textarea id="custom-reason" disabled={saving} placeholder="Or put it in your own words…" maxLength={500} value={note} onChange={event => setNote(event.target.value)} rows={2} />
-      <div className="field-footnote"><span>A few words, or none at all.</span><span>{note.length}/500</span></div>
+      <div className="field-footnote"><span>New words are remembered after saving.</span><span>{note.length}/500</span></div>
     </fieldset><button type="button" className="primary-button reason-done" onClick={() => setDetailsOpen(false)}>Done <Check size={18} /></button></Panel>}
     {formError && <p role="alert" className="error-message">{formError}</p>}
     <button className="primary-button save-checkin" disabled={!mood || saving} type="submit">{saving ? 'Saving…' : 'Save this moment'} <ArrowRight size={20} /></button>

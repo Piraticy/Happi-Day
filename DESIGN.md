@@ -261,3 +261,8 @@ Keep everyday screens brief and familiar. Say **Your journal**, **Saving…** an
 ## Spontaneous moments and daily extras
 
 Check-ins have no time selector; their save timestamp appears in History. Legacy schedule fields remain in stored journals for compatibility and existing entries keep their recorded times. Today uses a compact status row and its side panel for saved moments and patterns. Twelve original stories rotate with the local calendar day; a short setup opens in the shared panel, with the punchline revealed deliberately. The daily word puzzle uses the same compact-card entry and offers an optional first-letter hint. Six stored reason categories remain unchanged; ten additional horizontal prompts add editable words to the note so cloud saves need no schema change. Insights count recent recorded moods and selected reasons; they do not infer a cause or promise a mood change.
+
+
+## November 2026 personal collection refresh
+
+Welcome uses a deeper plum field with a compact line of angled expressive faces and a pale rounded entry area on phone. Interior cards use paper, lilac and sage to distinguish reading, word play and matching. Today keeps a small visit sprout beside the moment summary on phone; desktop groups visits and a daily evidence-informed wellbeing practice in the side panel. Personal reason chips form a bounded scrolling collection, with explicit add and edit/delete controls. Never imply a streak means a happier person. Success confirmations last two seconds; deletion Undo remains available. Games load on demand.

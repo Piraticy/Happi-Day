@@ -1,5 +1,26 @@
 const STORIES = [
   {
+    title: 'The neighborhood detective', teaser: 'The case of the missing biscuits',
+    setup: 'Our building chat became a detective agency when a tin of biscuits disappeared from the shared kitchen. One neighbor suggested checking the camera. Another made a spreadsheet. I volunteered to interview witnesses, mainly because there might be more biscuits. The cleaner said she had seen a suspicious man carrying a blue tin at eight. We all leaned closer to our phones. Then Mr Patel from floor three posted a photo of himself holding the tin, which he had taken home to refill. He had been watching the investigation while the new batch cooled.',
+    ending: 'The case was closed at nine. The spreadsheet was repurposed to rank the biscuits. Mr Patel declined to name his accomplice, the oven.',
+  },
+  {
+    title: 'A five-star meeting', teaser: 'The most useful person was a dog',
+    setup: 'My colleague brought her dog to a video meeting by accident. He climbed onto her chair just as she stepped away for water. For a full minute, he stared into the camera while we discussed next steps. Someone asked if there were any concerns. He tilted his head. Someone else said that was a fair point. When my colleague returned, we had already assigned him responsibility for team morale. He accepted by putting one paw on the keyboard and sending eleven semicolons into the chat.',
+    ending: 'It was the clearest action plan we had received all week. We invited him back, provided he brought his own treats.',
+  },
+  {
+    title: 'The ambitious soup', teaser: 'A recipe with a plot twist',
+    setup: 'The recipe said it served four, so I doubled it to have leftovers. Halfway through chopping, I realized my pot had different ambitions. I borrowed a bigger one from a neighbor, who asked what I was making. Soup, I said. How much? I looked at the mountain of carrots. A community project, apparently. By evening, three neighbors had brought bowls, one had brought bread, and someone had made a sign reading “Soup Club.” I had meant to prepare lunch for Monday. Instead, I accidentally organized a street event.',
+    ending: 'Everyone asked when the next one would be. I said I would check the recipe for “serves two” and get back to them.',
+  },
+  {
+    title: 'An extremely smart doorbell', teaser: 'It recognized everyone except the owner',
+    setup: 'My new doorbell announced every delivery with impressive confidence. “Person at the door,” it said, as if it had just solved a difficult riddle. Then it started announcing the tree, the postbox, and once a particularly determined shadow. I adjusted the settings. On Saturday it finally stayed quiet. I went outside to celebrate this technical achievement, realized I had forgotten my keys, and pressed the bell. My phone, safely inside the house, announced that a package had arrived.',
+    ending: 'My neighbor let me use her phone. I told her the package was cold and would like to come indoors.',
+  },
+
+  {
     title: 'The office plant', teaser: 'A promotion nobody saw coming',
     setup: 'I started saying good morning to the plant on my desk. A week later it had a new leaf, so my colleague asked for my secret. I told her it was positive feedback. Soon the whole office was greeting the plant. By Friday, someone had made it a tiny employee badge and invited it to the team meeting.',
     ending: 'The plant stayed quiet, which made it the best listener in the room.',

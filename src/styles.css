@@ -815,3 +815,95 @@ body:has(.app-update-offer) .notice { bottom: 82px; }
   .today-layout { grid-template-rows: auto auto auto minmax(44px, 1fr); }
   .today-moments-button, .lift-invitation { grid-row: 4; }
 }
+
+/* Little moments: warm paper, confident plum, and quiet editorial details. */
+::selection { background: #e9cfa6; color: #3e2249; }
+input, textarea { caret-color: var(--coral); }
+.welcome-story { position: relative; overflow: hidden; background: #30203c; }
+.welcome-message { position: relative; z-index: 1; }
+.welcome-faces { padding: 24px 0; border-top: 1px solid #765c7e; border-bottom: 1px solid #765c7e; width: fit-content; }
+.welcome-faces .mood-face:nth-child(2n) { transform: translateY(10px) rotate(7deg); }
+.welcome-faces .mood-face:nth-child(2n + 1) { transform: rotate(-7deg); }
+.welcome-form-area { background: #fff9f3; }
+.welcome-form h2 { letter-spacing: -.035em; }
+.welcome-form input { background: #fffdf9; }
+.welcome-form .primary-button { border-radius: 50px; }
+.welcome-form .connect-existing { border-radius: 16px; background: #f3e9df; }
+.account-loading { background: var(--ground); }
+.topbar { border-bottom-color: #dfcfc5; }
+.checkin-intro h1 { letter-spacing: -.035em; }
+.checkin-form { background: #fffaf5; border-color: #dfcfc5; border-radius: 26px; }
+.mood-option { border-radius: 16px; }
+.mood-option.is-selected { background: #eee5f0; }
+.primary-button { transition: background .18s, transform .18s; }
+.primary-button:active { transform: scale(.985); }
+.daily-panel { background: #efe8de; border-radius: 26px; }
+.daily-panel .today-glance { background: transparent; border: 0; padding: 0; }
+.today-glance > strong { background: #3f294b; }
+.streak-strip { display: flex; align-items: center; gap: 10px; padding: 14px 0; }
+.streak-seed { display: grid; place-items: center; flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: #dce5c7; color: #35412d; }
+.streak-strip > span:last-child { display: grid; gap: 3px; }
+.streak-strip strong { font-size: 13px; }
+.streak-strip small { color: var(--muted); font-size: 11px; }
+.wellbeing-preview { display: flex; align-items: center; gap: 9px; text-align: left; padding: 12px 0; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); font-size: 12px; min-height: 44px; }
+.wellbeing-preview span { flex: 1; }
+.wellbeing-preview svg { flex-shrink: 0; }
+.daily-panel .insights { margin: 12px 0; }
+.daily-panel .insight-bars { display: none; }
+.daily-panel .insight-note { display: none; }
+.extra-card { border-radius: 18px; background: #f5e1d3; }
+.extra-card:nth-child(2) { background: #e8e4f1; }
+.extra-card:nth-child(3) { background: #e4ead7; }
+.extra-card small { color: #705b6a; }
+.lifts-extras { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.daily-panel .extra-card { min-height: 64px; }
+.reason-library-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 12px; color: var(--muted); }
+.reason-library { display: flex; flex-wrap: wrap; gap: 8px; max-height: min(210px, 28dvh); overflow: auto; padding: 3px; margin: -3px -3px 14px; }
+.reason-chip { display: inline-flex; align-items: center; max-width: 100%; border: 1px solid var(--line); border-radius: 24px; background: var(--field); overflow: hidden; flex-shrink: 0; }
+.reason-chip > button { border: 0; min-height: 40px; padding: 8px 14px; background: transparent; color: var(--ink); font-size: 13px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reason-chip:has([aria-pressed='true']) { border-color: var(--ink); background: #e9e1ed; }
+.reason-chip .reason-remove { padding: 8px 10px; flex-shrink: 0; border-left: 1px solid var(--line); }
+.add-reason-row { display: flex; gap: 8px; margin: 0 0 14px; }
+.add-reason-row input { min-width: 0; flex: 1; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--field); color: var(--ink); font-size: 16px; }
+.add-reason-row .icon-button { background: var(--surface); }
+.source-links { display: grid; gap: 12px; font-size: 13px; margin-top: 24px; }
+.memory-score { color: var(--muted); margin: 16px 0; font-size: 13px; }
+.memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 440px; margin: 18px 0; }
+.memory-grid button { aspect-ratio: 1; border: 1px solid #74567f; border-radius: 16px; background: var(--ink); color: #fff6ed; font-family: var(--heading); font-size: 24px; display: grid; place-items: center; }
+.memory-grid button.is-flipped { background: #e2e8d2; color: #3b4533; border-color: #9aa788; opacity: 1; }
+.notice { padding: 10px 16px; border-radius: 16px; font-size: 13px; }
+@media (max-width: 760px) {
+  .welcome-story { padding-bottom: 20px; }
+  .welcome-form-area { border-radius: 28px 28px 0 0; }
+  .welcome-page { background: #30203c; }
+  .welcome-story .brand, .welcome-story .welcome-message h1 { color: #fff6ed; }
+  .welcome-story .welcome-message h1 span { color: #f4ad94; }
+  .welcome-story .welcome-message p { color: #dac8dc; }
+  .welcome-faces { display: flex; padding: 12px 0; margin-top: 18px; }
+  .welcome-faces .mood-face { width: 36px; height: 36px; }
+  .today-layout { grid-template-rows: auto auto auto minmax(116px, 1fr) auto; }
+  .today-glance { grid-column: 1; padding: 8px 0 !important; }
+  .today-glance > strong { width: 28px; height: 28px; font-size: 12px; }
+  .today-glance b { font-size: 11px; }
+  .today-glance small { font-size: 10px; }
+  .streak-strip { grid-column: 2; grid-row: 2; padding: 0; gap: 7px; justify-self: end; }
+  .streak-seed { width: 28px; height: 28px; }
+  .streak-strip strong { font-size: 11px; }
+  .streak-strip small { display: none; }
+  .daily-panel > .wellbeing-preview { display: none; }
+  .daily-panel > .lifts-extras { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .extra-card { grid-template-columns: 1fr; align-content: start; gap: 7px; padding: 11px; }
+  .extra-card strong { font-size: 13px; }
+  .extra-card small { font-size: 10px; }
+  .daily-panel .extra-card { padding: 11px; }
+  .lifts-extras { gap: 8px; }
+  .checkin-form { border-radius: 22px; }
+  .reason-library { max-height: min(190px, 26dvh); }
+  .reason-chip > button { font-size: 12px; min-height: 38px; padding: 8px 11px; }
+  .notice { bottom: calc(84px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  .today-layout { grid-template-rows: auto auto auto minmax(44px, 1fr); }
+  .welcome-faces { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .primary-button { transition: none; } }

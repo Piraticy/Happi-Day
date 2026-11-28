@@ -18,6 +18,43 @@ function enterDemo() {
 }
 
 describe('Happi-Day local demo', () => {
+  it('remembers new reasons, avoids duplicates and hides deleted reasons without altering history', () => {
+    const app = enterDemo()
+    fireEvent.click(screen.getByRole('radio', { name: 'Good' }))
+    fireEvent.click(screen.getByRole('button', { name: /Add a reason/ }))
+    fireEvent.change(screen.getByLabelText('Your own reason'), { target: { value: 'My garden' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Done' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Save this moment' }))
+    fireEvent.click(screen.getByRole('button', { name: /Add a reason/ }))
+    expect(screen.getByRole('button', { name: 'My garden' })).toBeVisible()
+    fireEvent.change(screen.getByLabelText('New reusable reason'), { target: { value: 'my garden' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Add reusable reason' }))
+    expect(screen.getAllByRole('button', { name: 'My garden' })).toHaveLength(1)
+    fireEvent.click(screen.getByRole('button', { name: 'Edit reasons' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Delete reason My garden' }))
+    expect(screen.queryByRole('button', { name: 'My garden' })).not.toBeInTheDocument()
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).entries[0].note).toBe('My garden')
+    app.unmount(); render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /Add a reason/ }))
+    expect(screen.queryByRole('button', { name: 'My garden' })).not.toBeInTheDocument()
+  })
+
+  it('dismisses save confirmation after two seconds and advances the visit at midnight', () => {
+    vi.useFakeTimers()
+    try {
+      vi.setSystemTime(new Date(2026, 10, 28, 23, 59, 59))
+      enterDemo()
+      expect(screen.getByText('1 day of showing up')).toBeVisible()
+      fireEvent.click(screen.getByRole('radio', { name: 'Good' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Save this moment' }))
+      expect(screen.getByText('A little moment, saved.')).toBeVisible()
+      act(() => { vi.advanceTimersByTime(2100) })
+      expect(screen.queryByText('A little moment, saved.')).not.toBeInTheDocument()
+      expect(screen.getByText('2 days of showing up')).toBeVisible()
+      expect(screen.getByText('moments today')).toBeVisible()
+    } finally { vi.useRealTimers() }
+  })
+
   it('opens saved moments in a panel without expanding the main page', () => {
     enterDemo()
     fireEvent.click(screen.getByRole('button', { name: /Today’s moments/ }))
@@ -67,12 +104,13 @@ describe('Happi-Day local demo', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Weather' }))
     fireEvent.click(screen.getByRole('button', { name: 'Music' }))
     expect(screen.getByRole('button', { name: 'Weather' })).toHaveAttribute('aria-pressed', 'true')
-    expect(screen.getByRole('button', { name: 'Weather' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Weather' })).toBeEnabled()
     expect(screen.getByLabelText('Your own reason')).toHaveValue('Weather, music')
     fireEvent.click(screen.getByRole('button', { name: 'Done' }))
     fireEvent.click(screen.getByRole('button', { name: 'Save this moment' }))
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)!)
     expect(saved.entries[0]).toMatchObject({ reasons: [], note: 'Weather, music' })
+    expect(JSON.parse(localStorage.getItem('happi-personal:demo')!).some((item: { key: string }) => item.key === 'reason:weather, music')).toBe(false)
     expect(within(screen.getByText('moment today').closest('.today-glance') as HTMLElement).getByText('1')).toBeVisible()
     expect(screen.getByText(/Latest: Okay at/)).toBeVisible()
   })
