@@ -13,6 +13,8 @@ export default function CheckIn({ onSave, savedReasons = [...REASONS, ...REASON_
   const [mood, setMood] = useState<Mood | null>(null)
   const [reasons, setReasons] = useState<string[]>([])
   const [note, setNote] = useState('')
+  const [feelingsOpen, setFeelingsOpen] = useState(false)
+  const [feelings, setFeelings] = useState<string[]>([])
   const [detailsOpen, setDetailsOpen] = useState(false)
   const [formError, setFormError] = useState('')
   const [saving, setSaving] = useState(false)
@@ -20,6 +22,7 @@ export default function CheckIn({ onSave, savedReasons = [...REASONS, ...REASON_
   const [newReason, setNewReason] = useState('')
   const pending = useRef(false)
   const retry = useRef<{ signature: string; entry: Entry } | null>(null)
+  const feelingIdeas: Record<Mood, string[]> = { low: ['Overwhelmed', 'Grieving', 'Exhausted', 'Lonely', 'Anxious'], down: ['Sad', 'Frustrated', 'Worried', 'Tired', 'Disappointed'], okay: ['Calm', 'Uncertain', 'Numb', 'Content', 'Reflective'], good: ['Hopeful', 'Relaxed', 'Connected', 'Proud', 'Grateful'], great: ['Joyful', 'Energized', 'Excited', 'Loved', 'Inspired'] }
   const descriptions: Record<Mood, string> = {
     low: 'You don’t have to put a positive spin on it.',
     down: 'There’s room for the harder moments, too.',
@@ -34,11 +37,13 @@ export default function CheckIn({ onSave, savedReasons = [...REASONS, ...REASON_
     pending.current = true
     setSaving(true)
     try {
-      const signature = JSON.stringify([mood, reasons, note])
-      const entry = retry.current?.signature === signature ? retry.current.entry : makeEntry(mood ?? '', reasons, note)
+      const combined = [feelings.length ? `Feeling: ${feelings.join(', ')}` : '', note.trim()].filter(Boolean).join(' — ')
+      if (combined.length > 500) throw new Error('Keep your feelings and reason together under 500 characters.')
+      const signature = JSON.stringify([mood, reasons, combined])
+      const entry = retry.current?.signature === signature ? retry.current.entry : makeEntry(mood ?? '', reasons, combined)
       retry.current = { signature, entry }
       const result = onSave(entry)
-      if (typeof result === 'boolean' ? result : await result) { note.split(',').map(value => value.trim()).filter(Boolean).forEach(value => onAddReason?.(value)); setMood(null); setReasons([]); setNote(''); setDetailsOpen(false); setFormError(''); retry.current = null }
+      if (typeof result === 'boolean' ? result : await result) { note.split(',').map(value => value.trim()).filter(Boolean).forEach(value => onAddReason?.(value)); setMood(null); setFeelings([]); setFeelingsOpen(false); setReasons([]); setNote(''); setDetailsOpen(false); setFormError(''); retry.current = null }
     } catch (error) { setFormError((error as Error).message) }
     finally { pending.current = false; setSaving(false) }
   }}>
@@ -46,13 +51,15 @@ export default function CheckIn({ onSave, savedReasons = [...REASONS, ...REASON_
     <fieldset className="mood-fieldset">
       <legend className="sr-only">How are you feeling?</legend>
       <div className="mood-options">{MOODS.map(item => <label key={item.id} className={`mood-option ${mood === item.id ? 'is-selected' : ''}`}>
-        <input type="radio" name="mood" disabled={saving} value={item.id} checked={mood === item.id} onChange={() => setMood(item.id)} />
+        <input type="radio" name="mood" disabled={saving} value={item.id} checked={mood === item.id} onChange={() => { setMood(item.id); setFeelings([]) }} />
         <MoodFace mood={item.id} />
         <span>{item.label}</span>
         <span className="mood-tick" aria-hidden="true">{mood === item.id && <Check size={12} />}</span>
       </label>)}</div>
     </fieldset>
-    <p className="mood-caption">{mood ? descriptions[mood] : 'Choose the feeling closest to yours.'}</p>
+    <p className="mood-caption" aria-live="polite">{mood ? descriptions[mood] : 'Choose the feeling closest to yours.'}</p>
+    {mood && <button type="button" className="feeling-toggle" aria-haspopup="dialog" onClick={() => setFeelingsOpen(true)}>{feelings.length ? `Feeling: ${feelings.join(', ')}` : 'Find a more specific feeling'} <span>optional</span><ArrowRight size={16} /></button>}
+    {feelingsOpen && mood && <Panel title="Put a name to it" onClose={() => setFeelingsOpen(false)}><p className="feeling-intro">Feelings can be mixed. Choose any words that fit, or skip this step.</p><div className="feeling-choices">{feelingIdeas[mood].map(feeling => <button type="button" key={feeling} aria-pressed={feelings.includes(feeling)} onClick={() => setFeelings(current => current.includes(feeling) ? current.filter(item => item !== feeling) : [...current, feeling])}>{feeling}{feelings.includes(feeling) && <Check size={14} />}</button>)}</div><p className="feeling-hint">You can also add your own words under “Add a reason”.</p><button type="button" className="primary-button feeling-done" onClick={() => setFeelingsOpen(false)}>Done <Check size={18} /></button></Panel>}
     <button type="button" className="reason-toggle" aria-expanded={detailsOpen} aria-controls="checkin-reasons" disabled={saving} onClick={() => setDetailsOpen(current => !current)}><span>{detailsOpen ? 'Your reason' : reasons.length || note ? 'Edit your reason' : 'Add a reason'} <span>optional</span></span><ChevronDown size={17} /></button>
     {detailsOpen && <Panel title="Your reason" onClose={() => setDetailsOpen(false)}><fieldset id="checkin-reasons" className="reason-fieldset">
       <legend>What’s behind it? <span>optional</span></legend>

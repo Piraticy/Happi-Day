@@ -90,6 +90,27 @@ describe('Happi-Day local demo', () => {
     expect(screen.getByRole('radio', { name: 'Good' })).toBeVisible()
   })
 
+  it('saves optional mixed feeling words with the moment and keeps them out of reusable reasons', () => {
+    enterDemo()
+    fireEvent.click(screen.getByRole('radio', { name: 'Down' }))
+    fireEvent.click(screen.getByRole('button', { name: /Find a more specific feeling/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Worried' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tired' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Done' }))
+    fireEvent.click(screen.getByRole('button', { name: /Add a reason/ }))
+    fireEvent.change(screen.getByLabelText('Your own reason'), { target: { value: 'Work today' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Done' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Save this moment' }))
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)!)
+    expect(saved.entries[0]).toMatchObject({ mood: 'down', note: 'Feeling: Worried, Tired — Work today' })
+    const personal = JSON.parse(localStorage.getItem('happi-personal:demo')!)
+    expect(personal.some((item: { key: string }) => item.key === 'reason:work today')).toBe(true)
+    expect(personal.some((item: { key: string }) => item.key.includes('worried'))).toBe(false)
+    fireEvent.click(screen.getByRole('button', { name: 'History' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Read note' }))
+    expect(screen.getByRole('dialog', { name: 'Your moment' })).toHaveTextContent('Feeling: Worried, Tired — Work today')
+  })
+
   it('keeps optional reasons collapsed until requested', () => {
     enterDemo()
     expect(screen.queryByLabelText('Your own reason')).not.toBeInTheDocument()

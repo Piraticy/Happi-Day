@@ -1093,3 +1093,21 @@ h1 { line-height: 1.08; }
 @media (max-width: 760px) { .calendar-heading h2 { font-size: 24px; white-space: nowrap; } .calendar-legend { gap: 6px; } }
 @media (max-width: 760px) and (max-height: 700px) { .calendar-history .page-intro > p { display: none; } .calendar-total { display: none; } }
 .mood-calendar { touch-action: pan-y pinch-zoom; }
+
+/* Feelings stay optional and live in the same journal entry. */
+.feeling-toggle { display:flex; align-items:center; gap:8px; width:100%; min-height:40px; padding:8px 0; border:0; background:transparent; color:var(--coral); font-size:12px; text-align:left; }
+.feeling-toggle > span { color:var(--muted); font-size:11px; }
+.feeling-toggle > svg { margin-left:auto; }
+.feeling-intro { color:var(--muted); max-width:52ch; font-size:14px; }
+.feeling-choices { display:flex; flex-wrap:wrap; gap:10px; margin:22px 0; }
+.feeling-choices button { display:inline-flex; gap:8px; align-items:center; min-height:44px; padding:10px 16px; border:1px solid var(--line); border-radius:24px; background:transparent; color:var(--ink); }
+.feeling-choices button[aria-pressed='true'] { background:#e9e1ed; border-color:var(--ink); }
+.feeling-hint { color:var(--muted); font-size:12px; }
+.feeling-done { width:100%; margin-top:22px; }
+.mood-calendar td { transition:background-color 150ms ease; }
+.calendar-day.has-moments:not([aria-pressed='true']) { background:#eee8df; }
+.history-page .entry { border-bottom-color:var(--line); }
+.extra-card { transition:background-color 150ms ease, border-color 150ms ease; }
+@media (max-width:760px) { .feeling-toggle { min-height:36px; padding:5px 0; } .mood-option .mood-face { margin-bottom:6px; } .calendar-day { touch-action:pan-y pinch-zoom; } }
+@media (prefers-reduced-motion:reduce) { .mood-calendar td, .extra-card { transition:none; } }
+.feeling-toggle { flex-wrap:wrap; overflow-wrap:anywhere; }

@@ -244,6 +244,10 @@ Fields, primary buttons and activity cards use softly squared corners (12px); ic
 
 Primary actions are plum with light text, 12px corners, 17px 22px padding and a minimum height of 54px. Hover changes to the primary-hover tone; press scales gently to .985. The check-in button is 52px minimum on phone. Disabled primary actions use the documented muted pair. Icon actions provide at least 44px targets; text actions remain coral. Visible focus uses a 3px coral outline, generally offset 4px, with light focus treatment inside the rail or notice. Inputs retain 16px text on phone. Reason textareas use 14px 16px padding and 120px minimum height inside the sheet.
 
+### Naming feelings
+
+Each mood face has a distinct expression and retains a written label and checked state. After a mood is selected, an optional link opens a native sheet with multiple selectable feeling words. Selections have a visible check as well as a tint; the user can skip the step. The words are included in the entry note so the existing history and cloud schema continue to work.
+
 ### Personal reason collection
 
 Reusable reason chips wrap inside a bounded scrolling collection: up to 210px/28dvh on desktop, 190px/26dvh on phone. Their selected state has a plum border and pale tint, with `aria-pressed`. Edit reveals separate, named delete controls. The explicit add row and custom text stay beneath the list. New words are remembered only after a successful mood save; deletion hides future choices without rewriting past entries. Keep all error and draft feedback in the active panel.

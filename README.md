@@ -189,3 +189,8 @@ The user confirmed phone/PC personal-settings syncing after applying the Novembe
 History opens to the latest saved moment's month and date (or today for an empty journal). Monday-to-Sunday cells show the date, moment count and a dot for each mood recorded that day. Mixed days retain every mood marker; there is no inferred average. Select a date to read that day's moments in the desktop column or a phone sheet. Notes, delete confirmation, error feedback and Undo remain available. Deleting the last entry keeps the selected date; Undo restores it there.
 
 Swipe left across the calendar for the next month or right for the previous month on touchscreens. Tapping a date still opens its moments; vertical scrolling and pinch zoom stay available. Use Previous/Next month, Today, the month picker, or arrow keys as alternatives. Filtering changes the visible markers and day details without deleting or moving entries. Your patterns opens separately, and desktop Download history still exports the entire journal. The calendar uses each entry's local date and requires no migration. One day can contain any number of entries; its detail view scrolls when needed. Phone and desktop layouts were checked at 375×667, 393×852 and 1440×900; physical-phone behavior remains unverified.
+
+
+### Naming feelings
+
+After selecting a mood, optionally choose one or more feeling words. The chosen words are saved with the check-in note and appear in the full history entry. They do not become reusable reason chips. Mood categories remain unchanged, so existing history and cloud storage need no migration. Feelings and your own reason together can contain up to 500 characters; the draft stays available if it exceeds that limit.
